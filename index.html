@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script><title>Escola Dominical · Fechamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--card:#151518;--line:#2a2620;--gold:#d4af37;--gold2:#f3d98b;--tx:#efe9da;--mut:#9a927f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:radial-gradient(circle at 50% -10%,#241d0c,var(--bg) 55%);color:var(--tx);font:15px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold2);margin:0 0 .5rem}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.15rem}
+.wrap{max-width:860px;margin:0 auto;padding:1rem 1rem 5rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:1rem}
+nav{display:flex;gap:.4rem;overflow-x:auto;margin-bottom:1rem;padding-bottom:.3rem}
+nav button{white-space:nowrap}
+button,.b{background:linear-gradient(135deg,var(--gold),#a8841f);color:#16120a;border:0;border-radius:10px;padding:.6rem 1rem;font-weight:600;cursor:pointer;font-family:inherit}
+button.g{background:transparent;color:var(--gold);border:1px solid var(--line)}
+button.g.on{border-color:var(--gold);background:#d4af3720}
+button.x{background:transparent;color:#c66;border:1px solid #4a2a2a;padding:.25rem .6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:1rem}
+input,select{background:#0f0f11;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:.6rem .7rem;font:inherit;width:100%}
+input[type=checkbox]{width:auto;accent-color:var(--gold)}
+label{display:block;color:var(--mut);font-size:.8rem;margin:.6rem 0 .2rem}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.6rem}
+.li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.li:last-child{border:0}
+.chk{display:flex;gap:.6rem;align-items:center;color:var(--tx);font-size:.95rem;margin:0}
+.bar{height:10px;background:#0f0f11;border-radius:6px;overflow:hidden;margin-top:.3rem}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a8841f,var(--gold2))}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.k div{background:#0f0f11;border:1px solid var(--line);border-radius:12px;padding:.7rem}
+.k small{color:var(--mut);display:block}.k b{font-size:1.25rem;color:var(--gold2)}
+.pos{color:#7ccf8f}.neg{color:#e07a7a}.m{color:var(--mut);font-size:.85rem}
+.pill{background:#d4af3722;color:var(--gold2);border-radius:20px;padding:.1rem .6rem;font-size:.75rem}
+.login{max-width:380px;margin:12vh auto;text-align:center}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.45rem .4rem;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:500}.ov{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:.45rem .3rem;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:var(--mut);font-weight:500}tfoot td{color:var(--gold2);font-weight:600}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+var SB_URL='https://tomzvdniqqtxoguyhanp.supabase.co',SB_KEY='sb_publishable_nYvaLdjDRlyzf5nc-b8xPg_3rpTXH4Y';
+var sb=supabase.createClient(SB_URL,SB_KEY);
+var C=['Berçário','Amiguinhos','Pequeninos de Jesus','Jardim de Deus','Adultos','Professores'];
+var db={u:null,s:[],a:[],t:[],n:{}},tab='rank',cls=C[1],dt=new Date().toISOString().slice(0,10);
+function applyData(d){db=Object.assign({s:[],a:[],t:[],n:{}},d||{});if(!db.cl){db.cl=['Berçário','Amiguinhos','Pequeninos de Jesus','Jardim de Deus','Adultos','Professores'];db.cf={'Professores':{np:1,nq:1},'Berçário':{nq:1}}}if(!db.cf)db.cf={};C=db.cl;cls=C[1]||C[0];}
+applyData();
+var NP=function(c){return !!(db.cf[c]&&db.cf[c].np)},NQ=function(c){return NP(c)||!!(db.cf[c]&&db.cf[c].nq)};
+var rev=0,saving=false,pend=false;
+var sv=function(){pend=true;if(!saving)push()};
+async function push(){saving=true;while(pend){pend=false;var r=await sb.from('app_state').update({data:db,rev:rev+1}).eq('id',1).eq('rev',rev).select('rev');if(r.error||!r.data||!r.data.length){pend=false;alert('Não foi possível salvar: os dados foram alterados em outro aparelho ou a conexão falhou. A tela será recarregada com os dados mais recentes.');await load();break}rev=r.data[0].rev}saving=false}
+async function load(){var r=await sb.from('app_state').select('data,rev').eq('id',1).single();if(r.error){alert('Erro ao carregar os dados: '+r.error.message);return}applyData(r.data.data);rev=r.data.rev;render()}
+document.addEventListener('visibilitychange',async function(){if(document.hidden||!window.sess||saving)return;var r=await sb.from('app_state').select('rev').eq('id',1).single();if(r.data&&r.data.rev!==rev)load()});
+var $=function(i){return document.getElementById(i)};
+var R=function(n){return 'R$ '+(+n||0).toFixed(2).replace('.',',')};
+var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var hash=async function(s){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')};
+var logged=function(){return !!window.sess};
+var f1=function(n){return Math.round(n*10)/10};
+function fq(s){var m=s.m>0?s.m:db.s.filter(function(x){return x.cls===s.cls}).length;return m>0?s.p.length/m*100:0}
+function pts(c){if(NP(c))return 0;var p=0;db.a.forEach(function(s){if(s.cls===c)p+=fq(s)+s.v*100+(NQ(c)?0:s.q)});db.s.forEach(function(x){if((x.bc||x.cls)===c&&x.b)p+=500});return p}
+function pres(id){return db.a.filter(function(s){return s.p.indexOf(id)>-1}).length}
+function score(x){return pres(x.id)+(+db.n[x.id]||0)}
+function render(){
+ if(!logged()){$('app').innerHTML='<div class="login card"><h1>Escola Dominical</h1><p class="m">Entre para continuar</p><label>E-mail</label><input id="lu" type="email" autocomplete="username"><label>Senha</label><input id="lp" type="password" autocomplete="current-password"><br><br><button style="width:100%" onclick="login()">Entrar</button><p id="le" class="neg"></p></div>';return}
+ var T={rank:'Ranking',al:'Alunos',ch:'Chamada',pr:'Provas',re:'Relatório do dia',fin:'Financeiro',rel:'Relatório por período',cl:'Classes'};
+ var h='<header><div><h1>Escola Dominical</h1><span class="m">Fechamento e controle</span></div><button class="g" onclick="sb.auth.signOut();window.sess=null;render()">Sair</button></header><nav>';
+ for(var k in T)h+='<button class="g '+(tab===k?'on':'')+'" onclick="tab=\''+k+'\';render()">'+T[k]+'</button>';
+ $('app').innerHTML=h+'</nav>'+V[tab]();}
+async function login(){var e=$('lu').value.trim(),p=$('lp').value;if(!e||!p){$('le').textContent='Informe e-mail e senha.';return}$('le').textContent='Entrando...';var r=await sb.auth.signInWithPassword({email:e,password:p});if(r.error){$('le').textContent='E-mail ou senha incorretos.';return}window.sess=r.data.session;await load()}
+function opts(sel){return C.map(function(c){return '<option'+(c===sel?' selected':'')+'>'+c+'</option>'}).join('')}
+var V={
+rank:function(){
+ var cs=C.filter(function(c){return !NP(c)}).map(function(c){return{c:c,p:pts(c)}}).sort(function(a,b){return b.p-a.p}),mx=Math.max.apply(null,cs.map(function(x){return x.p}).concat([1])),tot=cs.reduce(function(a,x){return a+x.p},0)||1;
+ var h='<div class="card"><h2>Ranking das classes</h2>'+cs.map(function(x,i){return '<div style="margin:.7rem 0"><div class="li" style="border:0;padding:0"><span>'+(['🥇','🥈','🥉'][i]||'')+' '+(i>2?(i+1)+'º ':'')+x.c+'</span><b>'+f1(x.p)+' pts <span class="m">('+Math.round(x.p/tot*100)+'%)</span></b></div><div class="bar"><i style="width:'+x.p/mx*100+'%"></i></div></div>'}).join('')+(C.some(NP)?'<p class="m">'+C.filter(NP).join(', ')+': apenas controle, sem pontuação.</p>':'')+'</div>';
+ h+='<div class="card"><h2>Aluno destaque</h2><p class="m">Presenças + nota da prova (0 a 100)</p>';
+ C.forEach(function(c){var l=db.s.filter(function(x){return x.cls===c}).sort(function(a,b){return score(b)-score(a)}).slice(0,3);if(!l.length||NP(c))return;
+  h+='<h3>'+c+'</h3>'+l.map(function(x,i){return '<div class="li"><span>'+(i+1)+'º '+esc(x.name)+'</span><span class="m">'+pres(x.id)+' pres. · nota '+(db.n[x.id]||0)+' · <b style="color:var(--gold2)">'+score(x)+'</b></span></div>'}).join('')});
+ return h+'</div>'},
+al:function(){
+ var h='<div class="card"><h2>Matricular aluno</h2><label>Nome</label><input id="an"><label>Classe</label><select id="ac">'+opts(cls)+'</select><label class="chk" style="margin-top:.8rem"><input type="checkbox" id="ab" onchange="$(\'abw\').style.display=this.checked?\'block\':\'none\'"> Visitante que se matriculou (+500 pontos)</label><div id="abw" style="display:none"><label>Classe que recebe os 500 pontos (quem trouxe o visitante)</label><select id="abc">'+opts('Adultos')+'</select></div><br><button onclick="addAl()">Matricular</button></div><div class="card"><h3>Cadastrar vários de uma vez</h3><p class="m">Um nome por linha. Vai para a classe escolhida acima, sem bônus de 500 pontos.</p><textarea id="al" rows="5" style="width:100%;background:#0f0f11;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:.6rem;font:inherit"></textarea><br><br><button onclick="addLote()">Cadastrar lista</button></div>';
+ return h+'<div class="card"><h2>Alunos ('+db.s.length+')</h2>'+C.map(function(c){var l=db.s.filter(function(x){return x.cls===c});return l.length?'<h3>'+c+'</h3>'+l.map(function(x){return '<div class="li"><span>'+esc(x.name)+(x.b?' <span class="pill">+500 → '+(x.bc||x.cls)+'</span>':'')+'</span><span style="display:flex;gap:.4rem;align-items:center"><select style="width:auto;padding:.3rem .5rem" onchange="movAl(\''+x.id+'\',this.value)">'+opts(x.cls)+'</select><button class="x" onclick="delAl(\''+x.id+'\')">'+(window.dc===x.id?'Confirmar?':'Excluir')+'</button></span></div>'}).join(''):''}).join('')+'</div>'},
+ch:function(){
+ var s=db.a.filter(function(x){return x.cls===cls&&x.d===dt})[0]||{p:[],v:0,bi:0,r:0,o:0,q:0},l=db.s.filter(function(x){return x.cls===cls});
+ var h='<div class="card"><h2>Chamada e fechamento</h2><div class="row"><div><label>Classe</label><select onchange="cls=this.value;render()">'+opts(cls)+'</select></div><div><label>Data</label><input type="date" value="'+dt+'" onchange="dt=this.value;render()"></div></div><h3 style="margin-top:1rem">Presença</h3>'+(l.length?l.map(function(x){return '<label class="chk li"><span>'+esc(x.name)+'</span><input type="checkbox" class="pc" value="'+x.id+'"'+(s.p.indexOf(x.id)>-1?' checked':'')+'></label>'}).join(''):'<p class="m">Nenhum aluno nesta classe.</p>')+'<div class="row"><div><label>Matriculados</label><input id="cm" type="number" min="0" value="'+(s.m||l.length)+'"></div><div><label>Visitantes</label><input id="cv" type="number" min="0" value="'+s.v+'"></div><div><label>Bíblias</label><input id="cb" type="number" min="0" value="'+s.bi+'"></div><div><label>Revistas</label><input id="cr" type="number" min="0" value="'+s.r+'"></div><div><label>Oferta (R$)</label><input id="co" type="number" step="0.01" min="0" value="'+s.o+'"></div>'+(NQ(cls)?'':'<div><label>Ponto da pergunta (0–100)</label><input id="cq" type="number" min="0" max="100" value="'+s.q+'"></div>')+'</div><br><button onclick="saveCh()">Salvar fechamento</button> <span class="m">'+(NP(cls)?'Classe sem pontuação':'Pontos desta classe no dia: '+f1(fq(s)+s.v*100+s.q))+'</span></div>';
+ var d=db.a.filter(function(x){return x.d===dt}),f=function(k){return d.reduce(function(a,x){return a+(k==='p'?x.p.length:+x[k])},0)};
+ return h+'<div class="card"><h2>Total geral · '+dt.split('-').reverse().join('/')+'</h2><div class="k"><div><small>Presentes</small><b>'+f('p')+'</b></div><div><small>Visitantes</small><b>'+f('v')+'</b></div><div><small>Bíblias</small><b>'+f('bi')+'</b></div><div><small>Revistas</small><b>'+f('r')+'</b></div><div><small>Ofertas</small><b>'+R(f('o'))+'</b></div></div></div>'},
+pr:function(){
+ var l=db.s.filter(function(x){return x.cls===cls});
+ return '<div class="card"><h2>Notas da prova</h2><label>Classe</label><select onchange="cls=this.value;render()">'+opts(cls)+'</select>'+(l.length?l.map(function(x){return '<div class="li"><span>'+esc(x.name)+'</span><input type="number" min="0" max="100" step="1" style="width:90px" value="'+(db.n[x.id]||'')+'" onchange="db.n[\''+x.id+'\']=this.value;sv()"></div>'}).join(''):'<p class="m">Nenhum aluno nesta classe.</p>')+'<p class="m">Nota de 0 a 100, salva automaticamente.</p></div>'},
+re:function(){
+var br=function(s){return s.split('-').reverse().join('/')},d=db.a.filter(function(x){return x.d===dt}),T=[0,0,0,0,0,0,0,0,0],rows='',tx='RELATÓRIO ESCOLA DOMINICAL - '+br(dt)+'\n';
+C.forEach(function(c){var s=d.filter(function(x){return x.cls===c})[0];if(!s)return;var m=s.m>0?s.m:db.s.filter(function(x){return x.cls===c}).length,p=s.p.length,v=+s.v,r=[m,Math.max(0,m-p),p,v,p+v,+s.bi,+s.r,+s.o,NP(c)?0:f1(fq(s)+v*100+(NQ(c)?0:s.q))];r.forEach(function(n,i){T[i]+=n});rows+='<tr><td>'+c+'</td>'+r.map(function(n,i){return '<td>'+(i===7?R(n):(i===8?f1(n):n))+'</td>'}).join('')+'</tr>';tx+='\n'+c+': presentes '+p+', visitantes '+v+', bíblias '+s.bi+', revistas '+s.r+', oferta '+R(s.o)+(NP(c)?'':', pontos '+r[8])});
+var dn=0,gs=0;db.t.forEach(function(x){if(x.d===dt){x.k==='d'?dn+=x.v:gs+=x.v}});
+tx+='\n\nTOTAL: matriculados '+T[0]+', ausentes '+T[1]+', presentes '+T[2]+', visitantes '+T[3]+', total '+T[4]+', bíblias '+T[5]+', revistas '+T[6]+'\nOfertas das classes: '+R(T[7])+'\nDoações sem classe: '+R(dn)+'\nGastos: '+R(gs)+'\nTotal arrecadado: '+R(T[7]+dn);
+var ds=[];db.a.forEach(function(x){if(ds.indexOf(x.d)<0)ds.push(x.d)});ds=ds.sort().reverse().slice(0,6);
+var h='<div class="card"><h2>Relatório do dia</h2><label>Data</label><input type="date" value="'+dt+'" onchange="dt=this.value;render()">'+(ds.length?'<div style="margin-top:.6rem;display:flex;gap:.4rem;flex-wrap:wrap">'+ds.map(function(x){return '<button class="g '+(x===dt?'on':'')+'" onclick="dt=\'' +x+'\';render()">'+br(x)+'</button>'}).join('')+'</div>':'')+'</div>';
+if(!rows)return h+'<div class="card"><p class="m">Nenhum fechamento salvo nesta data.</p></div>';
+return h+'<div class="card" style="overflow-x:auto"><table><thead><tr><th>Classe</th><th>Matr.</th><th>Aus.</th><th>Pres.</th><th>Vis.</th><th>Total</th><th>Bíb.</th><th>Rev.</th><th>Oferta</th><th>Pontos</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td>Total geral</td>'+T.map(function(n,i){return '<td>'+(i===7?R(n):(i===8?f1(n):n))+'</td>'}).join('')+'</tr></tfoot></table><p class="m">Matriculados e ausentes consideram os alunos cadastrados hoje em cada classe.</p></div><div class="card"><div class="k"><div><small>Ofertas das classes</small><b>'+R(T[7])+'</b></div><div><small>Doações sem classe</small><b>'+R(dn)+'</b></div><div><small>Gastos</small><b class="neg">'+R(gs)+'</b></div><div><small>Total arrecadado</small><b class="pos">'+R(T[7]+dn)+'</b></div></div></div><div class="card"><h3>Texto para copiar (WhatsApp)</h3><textarea rows="10" readonly onclick="this.select()" style="width:100%;background:#0f0f11;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:.6rem;font:inherit">'+tx+'</textarea></div>'},
+fin:function(){
+ var of=db.a.reduce(function(a,x){return a+(+x.o||0)},0),dn=0,gs=0;db.t.forEach(function(x){x.k==='d'?dn+=x.v:gs+=x.v});
+ var ev=db.a.map(function(x){return{d:x.d,t:'Oferta · '+x.cls,v:+x.o,k:'d'}}).filter(function(x){return x.v>0}).concat(db.t.map(function(x){return{d:x.d,t:(x.k==='d'?'Doação · ':'Gasto · ')+esc(x.t),v:x.v,k:x.k,id:x.id}})).sort(function(a,b){return b.d.localeCompare(a.d)});
+ return '<div class="card"><h2>Financeiro</h2><div class="k"><div><small>Ofertas das classes</small><b>'+R(of)+'</b></div><div><small>Doações sem classe</small><b>'+R(dn)+'</b></div><div><small>Gastos</small><b class="neg">'+R(gs)+'</b></div><div><small>Saldo em caixa</small><b class="'+(of+dn-gs>=0?'pos':'neg')+'">'+R(of+dn-gs)+'</b></div></div></div><div class="card"><h3>Novo lançamento</h3><div class="row"><div><label>Tipo</label><select id="ft"><option value="d">Doação (sem classe)</option><option value="g">Gasto</option></select></div><div><label>Descrição</label><input id="fd"></div><div><label>Valor (R$)</label><input id="fv" type="number" step="0.01" min="0"></div><div><label>Data</label><input id="fx" type="date" value="'+dt+'"></div></div><br><button onclick="addT()">Lançar</button></div><div class="card"><h3>Movimentações</h3>'+(ev.length?ev.map(function(x){return '<div class="li"><span>'+x.t+'<br><span class="m">'+x.d.split('-').reverse().join('/')+'</span></span><span><b class="'+(x.k==='d'?'pos':'neg')+'">'+(x.k==='d'?'+':'−')+R(x.v)+'</b> '+(x.id?'<button class="x" onclick="delT(\''+x.id+'\')">×</button>':'')+'</span></div>'}).join(''):'<p class="m">Sem movimentações.</p>')+'</div>'}
+};
+V.rel=function(){window.r1=window.r1||dt.slice(0,8)+'01';window.r2=window.r2||dt;var a=db.a.filter(function(x){return x.d>=r1&&x.d<=r2}),t=db.t.filter(function(x){return x.d>=r1&&x.d<=r2}),z={p:0,v:0,bi:0,r:0,o:0,pt:0},dn=0,gs=0,days={};a.forEach(function(x){days[x.d]=1});t.forEach(function(x){x.k==='d'?dn+=x.v:gs+=x.v});
+var rows=C.map(function(c){var s={p:0,v:0,bi:0,r:0,o:0,pt:0};a.filter(function(x){return x.cls===c}).forEach(function(x){s.p+=x.p.length;s.v+=x.v;s.bi+=x.bi;s.r+=x.r;s.o+=x.o;if(!NP(c))s.pt+=fq(x)+x.v*100+(NQ(c)?0:x.q)});for(var k in s)z[k]+=s[k];return '<tr><td>'+c+'</td><td>'+s.p+'</td><td>'+s.v+'</td><td>'+s.bi+'</td><td>'+s.r+'</td><td>'+R(s.o)+'</td><td>'+(NP(c)?'—':f1(s.pt))+'</td></tr>'}).join('');
+var dest='<div class="card"><h3>Top 3 alunos destaque por classe</h3>'+C.filter(function(c){return !NP(c)}).map(function(c){var l=db.s.filter(function(x){return x.cls===c}).map(function(x){var p=a.filter(function(s){return s.p.indexOf(x.id)>-1}).length,n=+db.n[x.id]||0;return{x:x,p:p,n:n,t:p+n}}).sort(function(u,w){return w.t-u.t}).filter(function(o){return o.t>0}).slice(0,3);return '<h3 style="margin-top:.8rem;font-size:1rem">'+c+'</h3>'+(l.length?l.map(function(o,i){return '<div class="li"><span>'+(i+1)+'º <b style="color:var(--gold2)">'+esc(o.x.name)+'</b></span><span class="m">'+o.p+' pres. · nota '+o.n+' · '+o.t+' pts</span></div>'}).join(''):'<p class="m" style="margin:.2rem 0">sem dados</p>')}).join('')+'<p class="m">Presenças no período + nota da prova (a nota não tem data, vale a atual).</p></div>';
+return '<div class="card"><h2>Relatório por período</h2><div class="row"><div><label>De</label><input type="date" value="'+r1+'" onchange="r1=this.value;render()"></div><div><label>Até</label><input type="date" value="'+r2+'" onchange="r2=this.value;render()"></div></div></div><div class="card"><h3>Por classe · '+Object.keys(days).length+' domingo(s) com fechamento</h3><div class="ov"><table><tr><th>Classe</th><th>Presenças</th><th>Visit.</th><th>Bíblias</th><th>Revistas</th><th>Ofertas</th><th>Pontos</th></tr>'+rows+'<tr><td><b>Total</b></td><td><b>'+z.p+'</b></td><td><b>'+z.v+'</b></td><td><b>'+z.bi+'</b></td><td><b>'+z.r+'</b></td><td><b>'+R(z.o)+'</b></td><td><b>'+f1(z.pt)+'</b></td></tr></table></div><p class="m">Pontos = frequência % (presentes ÷ matriculados × 100) + visitantes + perguntas (sem os 500 pontos de matrícula, que não têm data).</p></div>'+dest+'<div class="card"><h3>Financeiro do período</h3><div class="k"><div><small>Ofertas das classes</small><b>'+R(z.o)+'</b></div><div><small>Doações sem classe</small><b>'+R(dn)+'</b></div><div><small>Gastos</small><b class="neg">'+R(gs)+'</b></div><div><small>Saldo do período</small><b class="'+(z.o+dn-gs>=0?'pos':'neg')+'">'+R(z.o+dn-gs)+'</b></div></div></div>'};
+V.cl=function(){
+var h='<div class="card"><h2>Nova classe</h2><label>Nome da classe</label><input id="nc"><label class="chk" style="margin-top:.8rem"><input type="checkbox" id="ncp"> Sem pontuação (só controle)</label><label class="chk" style="margin-top:.5rem"><input type="checkbox" id="ncq"> Sem ponto da pergunta</label><br><button onclick="addCl()">Criar classe</button></div><div class="card"><h2>Classes ('+C.length+')</h2>'+(window.cerr?'<p class="neg">'+window.cerr+'</p>':'');window.cerr='';
+C.forEach(function(c,i){var n=db.s.filter(function(x){return x.cls===c}).length;h+='<div style="padding:.7rem 0;border-bottom:1px solid var(--line)"><input value="'+esc(c)+'" onchange="renCl('+i+',this.value)"><div class="li" style="border:0;padding:.4rem 0 0"><span class="m">'+n+' aluno(s)</span><button class="x" onclick="delCl('+i+')">'+(window.dcl===i?'Confirmar?':'Excluir')+'</button></div><label class="chk"><input type="checkbox" '+(NP(c)?'checked':'')+' onchange="flagCl('+i+',\'np\',this.checked)"> Sem pontuação (só controle)</label><label class="chk" style="margin-top:.3rem"><input type="checkbox" '+(db.cf[c]&&db.cf[c].nq?'checked':'')+' onchange="flagCl('+i+',\'nq\',this.checked)"> Sem ponto da pergunta</label></div>'});
+return h+'<p class="m">Ao renomear, alunos e históricos acompanham o novo nome. Para excluir, mova antes os alunos para outra classe; o histórico de chamadas da classe excluída é apagado.</p></div>'};
+function renCl(i,n){n=n.trim();var o=C[i];window.cerr='';if(!n||(n!==o&&C.indexOf(n)>-1)){window.cerr=n?'Já existe uma classe com esse nome.':'';render();return}if(n===o)return;C[i]=n;db.s.forEach(function(x){if(x.cls===o)x.cls=n;if(x.bc===o)x.bc=n});db.a.forEach(function(x){if(x.cls===o)x.cls=n});if(db.cf[o]){db.cf[n]=db.cf[o];delete db.cf[o]}if(cls===o)cls=n;sv();render()}
+function addCl(){var n=$('nc').value.trim();window.cerr='';if(!n)return;if(C.indexOf(n)>-1){window.cerr='Já existe uma classe com esse nome.';render();return}C.push(n);if($('ncp').checked||$('ncq').checked)db.cf[n]={np:$('ncp').checked?1:0,nq:$('ncq').checked?1:0};sv();render()}
+function flagCl(i,k,v){var c=C[i];db.cf[c]=db.cf[c]||{};db.cf[c][k]=v?1:0;sv();render()}
+function delCl(i){var c=C[i];window.cerr='';if(window.dcl!==i){window.dcl=i;render();return}window.dcl=null;if(C.length<2){window.cerr='É preciso manter ao menos uma classe.';render();return}if(db.s.some(function(x){return x.cls===c})){window.cerr='Mova os alunos de "'+esc(c)+'" para outra classe antes de excluir.';render();return}C.splice(i,1);db.a=db.a.filter(function(x){return x.cls!==c});delete db.cf[c];if(cls===c)cls=C[0];sv();render()}
+function addLote(){var l=$('al').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);if(!l.length)return;cls=$('ac').value;l.forEach(function(n){db.s.push({id:uid(),name:n,cls:cls,b:false,bc:''})});sv();render()}
+function addAl(){var n=$('an').value.trim();if(!n)return;cls=$('ac').value;db.s.push({id:uid(),name:n,cls:cls,b:$('ab').checked,bc:$('ab').checked?$('abc').value:''});sv();render()}
+function movAl(id,c){db.s.forEach(function(x){if(x.id===id){if(x.b&&!x.bc)x.bc=x.cls;x.cls=c}});sv();render()}
+function delAl(id){if(window.dc!==id){window.dc=id;render();return}window.dc=null;db.s=db.s.filter(function(x){return x.id!==id});sv();render()}
+function saveCh(){var p=Array.from(document.querySelectorAll('.pc:checked')).map(function(e){return e.value}),q=$('cq')?Math.min(100,Math.max(0,+$('cq').value||0)):0;
+ db.a=db.a.filter(function(x){return!(x.cls===cls&&x.d===dt)});db.a.push({id:uid(),cls:cls,d:dt,p:p,v:+$('cv').value||0,bi:+$('cb').value||0,r:+$('cr').value||0,o:+$('co').value||0,q:q,m:+$('cm').value||0});sv();render()}
+function addT(){var v=+$('fv').value;if(!v||!$('fd').value.trim())return;db.t.push({id:uid(),k:$('ft').value,t:$('fd').value.trim(),v:v,d:$('fx').value||dt});sv();render()}
+function delT(id){db.t=db.t.filter(function(x){return x.id!==id});sv();render()}
+(async function(){var r=await sb.auth.getSession();window.sess=r.data.session;if(window.sess)await load();else render()})();
+</script></body></html>
